@@ -14,48 +14,45 @@ class ClockOutBtn extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    return SizedBox(
-      width: double.infinity,
-      child: ActionSlider.standard(
-        direction: TextDirection.rtl,
-        sliderBehavior: SliderBehavior.stretch,
+    return ActionSlider.standard(
+      direction: TextDirection.rtl,
+      sliderBehavior: SliderBehavior.stretch,
 
-        child: const Text('Clock Out'),
-        action: (controller) async {
-          controller.loading();
-          // final res = await Supabase.instance.client
-          //     .from('attendance')
-          //     .update({'clock_out': DateTime.now().toIso8601String()})
-          //     .eq('uuid', dbUuid)
-          //     .select();
-          final res = TimecardService().endDay(dbUuid);
-          res.then((value) {
-            if (value.isNotEmpty) {
-              if (context.mounted) {
-                Confetti.launch(
-                  context,
-                  options: ConfettiOptions(particleCount: 100, y: 1.00),
-                );
-                toastification.show(
-                  context: context,
-                  title: Text('You are Clocked Out!'),
-                  autoCloseDuration: const Duration(seconds: 2),
-                  type: ToastificationType.success,
-                  style: ToastificationStyle.flatColored,
-                  alignment: Alignment.topCenter,
-                  icon: FaIcon(FontAwesomeIcons.hourglassEnd),
-                  callbacks: ToastificationCallbacks(
-                    onAutoCompleteCompleted: (value) {
-                      ref.watch(employeeProvider.notifier).clearEmployee();
-                    },
-                  ),
-                );
-              }
-              controller.success();
+      child: const Text('Clock Out'),
+      action: (controller) async {
+        controller.loading();
+        // final res = await Supabase.instance.client
+        //     .from('attendance')
+        //     .update({'clock_out': DateTime.now().toIso8601String()})
+        //     .eq('uuid', dbUuid)
+        //     .select();
+        final res = TimecardService().endDay(dbUuid);
+        res.then((value) {
+          if (value.isNotEmpty) {
+            if (context.mounted) {
+              Confetti.launch(
+                context,
+                options: ConfettiOptions(particleCount: 100, y: 1.00),
+              );
+              toastification.show(
+                context: context,
+                title: Text('You are Clocked Out!'),
+                autoCloseDuration: const Duration(seconds: 2),
+                type: ToastificationType.success,
+                style: ToastificationStyle.fillColored,
+                alignment: Alignment.bottomCenter,
+                icon: FaIcon(FontAwesomeIcons.hourglassEnd),
+                callbacks: ToastificationCallbacks(
+                  onAutoCompleteCompleted: (value) {
+                    ref.watch(employeeProvider.notifier).clearEmployee();
+                  },
+                ),
+              );
             }
-          });
-        },
-      ),
+            controller.success();
+          }
+        });
+      },
     );
     // return ElevatedButton(
     //   style: ElevatedButton.styleFrom(

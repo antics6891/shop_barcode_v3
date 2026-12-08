@@ -32,7 +32,7 @@ class TimecardService {
     ).toIso8601String();
 
     final what = await Supabase.instance.client.from('attendance').insert({
-      'clock_in': DateTime.now().toIso8601String(),
+      'clock_in': DateTime.now().toUtc().toIso8601String(),
       'emp_uuid': empUuid,
       'created_at': dateOnly,
     }).select();
@@ -43,7 +43,7 @@ class TimecardService {
   Future<List<Map<String, dynamic>>> startLunch(String docUuid) async {
     final what = await Supabase.instance.client
         .from('attendance')
-        .update({'lunch_start': DateTime.now().toIso8601String()})
+        .update({'lunch_start': DateTime.now().toUtc().toIso8601String()})
         .eq('uuid', docUuid)
         .select();
 
@@ -53,7 +53,7 @@ class TimecardService {
   Future<List<Map<String, dynamic>>> endLunch(String docUuid) async {
     final what = await Supabase.instance.client
         .from('attendance')
-        .update({'lunch_end': DateTime.now().toIso8601String()})
+        .update({'lunch_end': DateTime.now().toUtc().toIso8601String()})
         .eq('uuid', docUuid)
         .select();
 
@@ -63,7 +63,7 @@ class TimecardService {
   Future<List<Map<String, dynamic>>> endDay(String docUuid) async {
     final what = await Supabase.instance.client
         .from('attendance')
-        .update({'clock_out': DateTime.now().toIso8601String()})
+        .update({'clock_out': DateTime.now().toUtc().toIso8601String()})
         .eq('uuid', docUuid)
         .select();
     return what;

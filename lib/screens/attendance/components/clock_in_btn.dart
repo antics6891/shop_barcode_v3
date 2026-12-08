@@ -40,8 +40,8 @@ class ClockInBtn extends ConsumerWidget {
                       title: Text('You are Clocked In!'),
                       autoCloseDuration: const Duration(seconds: 2),
                       type: ToastificationType.success,
-                      style: ToastificationStyle.flatColored,
-                      alignment: Alignment.topCenter,
+                      style: ToastificationStyle.fillColored,
+                      alignment: Alignment.bottomCenter,
                       icon: FaIcon(FontAwesomeIcons.hourglassStart),
                       callbacks: ToastificationCallbacks(
                         onAutoCompleteCompleted: (value) {

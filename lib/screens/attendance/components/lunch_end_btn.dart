@@ -13,42 +13,35 @@ class LunchEndBtn extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    return SizedBox(
-      width: double.infinity,
-      child: ActionSlider.standard(
-        sliderBehavior: SliderBehavior.stretch,
-        child: const Text('End Lunch'),
-        action: (controller) async {
-          controller.loading();
-          // final res = await Supabase.instance.client
-          //     .from('attendance')
-          //     .update({'lunch_end': DateTime.now().toIso8601String()})
-          //     .eq('uuid', dbUuid)
-          //     .select();
-          final res = TimecardService().endLunch(dbUuid);
-          res.then((value) {
-            if (value.isNotEmpty) {
-              controller.success();
-              if (context.mounted) {
-                toastification.show(
-                  context: context,
-                  title: Text('Your Lunch Has Ended!'),
-                  autoCloseDuration: const Duration(seconds: 2),
-                  type: ToastificationType.info,
-                  style: ToastificationStyle.flatColored,
-                  alignment: Alignment.topCenter,
-                  icon: FaIcon(FontAwesomeIcons.hourglassHalf),
-                  callbacks: ToastificationCallbacks(
-                    onAutoCompleteCompleted: (value) {
-                      ref.watch(employeeProvider.notifier).clearEmployee();
-                    },
-                  ),
-                );
-              }
+    return ActionSlider.standard(
+      sliderBehavior: SliderBehavior.stretch,
+      child: const Text('End Lunch'),
+      action: (controller) async {
+        controller.loading();
+
+        final res = TimecardService().endLunch(dbUuid);
+        res.then((value) {
+          if (value.isNotEmpty) {
+            controller.success();
+            if (context.mounted) {
+              toastification.show(
+                context: context,
+                title: Text('Your Lunch Has Ended!'),
+                autoCloseDuration: const Duration(seconds: 2),
+                type: ToastificationType.info,
+                style: ToastificationStyle.fillColored,
+                alignment: Alignment.bottomCenter,
+                icon: FaIcon(FontAwesomeIcons.hourglassHalf),
+                callbacks: ToastificationCallbacks(
+                  onAutoCompleteCompleted: (value) {
+                    ref.watch(employeeProvider.notifier).clearEmployee();
+                  },
+                ),
+              );
             }
-          });
-        },
-      ),
+          }
+        });
+      },
     );
     //   return ElevatedButton(
     //     style: ElevatedButton.styleFrom(

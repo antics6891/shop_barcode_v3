@@ -13,49 +13,46 @@ class LunchStartBtn extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    return SizedBox(
-      width: double.infinity,
-      child: ActionSlider.standard(
-        borderWidth: 7,
-        icon: FaIcon(FontAwesomeIcons.pizzaSlice, color: Colors.white),
-        backgroundColor: Colors.white,
-        toggleColor: Colors.teal,
-        sliderBehavior: SliderBehavior.stretch,
-        child: const Text(
-          'Start Lunch',
-          style: TextStyle(fontSize: 17, fontWeight: FontWeight.w400),
-        ),
-        action: (controller) async {
-          controller.loading();
-          final res = TimecardService().startLunch(dbUuid);
-          res.then((value) {
-            if (value.isNotEmpty) {
-              controller.success();
-              if (context.mounted) {
-                toastification.show(
-                  context: context,
-                  title: Text('Lunch Started!'),
-                  autoCloseDuration: const Duration(seconds: 2),
-                  type: ToastificationType.info,
-                  style: ToastificationStyle.flatColored,
-                  alignment: Alignment.topCenter,
-                  icon: FaIcon(FontAwesomeIcons.hourglassHalf),
-                  callbacks: ToastificationCallbacks(
-                    onAutoCompleteCompleted: (value) {
-                      ref.watch(employeeProvider.notifier).clearEmployee();
-                    },
-                  ),
-                );
-              }
-            }
-          });
-          // final res = await Supabase.instance.client
-          //     .from('attendance')
-          //     .update({'lunch_start': DateTime.now().toIso8601String()})
-          //     .eq('uuid', dbUuid)
-          //     .select();
-        },
+    return ActionSlider.standard(
+      borderWidth: 7,
+      icon: FaIcon(FontAwesomeIcons.pizzaSlice, color: Colors.white),
+      backgroundColor: Colors.white,
+      toggleColor: Colors.teal,
+      sliderBehavior: SliderBehavior.stretch,
+      child: const Text(
+        'Start Lunch',
+        style: TextStyle(fontSize: 17, fontWeight: FontWeight.w400),
       ),
+      action: (controller) async {
+        controller.loading();
+        final res = TimecardService().startLunch(dbUuid);
+        res.then((value) {
+          if (value.isNotEmpty) {
+            controller.success();
+            if (context.mounted) {
+              toastification.show(
+                context: context,
+                title: Text('Lunch Started!'),
+                autoCloseDuration: const Duration(seconds: 2),
+                type: ToastificationType.success,
+                style: ToastificationStyle.fillColored,
+                alignment: Alignment.bottomCenter,
+                icon: FaIcon(FontAwesomeIcons.hourglassHalf),
+                callbacks: ToastificationCallbacks(
+                  onAutoCompleteCompleted: (value) {
+                    ref.watch(employeeProvider.notifier).clearEmployee();
+                  },
+                ),
+              );
+            }
+          }
+        });
+        // final res = await Supabase.instance.client
+        //     .from('attendance')
+        //     .update({'lunch_start': DateTime.now().toIso8601String()})
+        //     .eq('uuid', dbUuid)
+        //     .select();
+      },
     );
     // return ElevatedButton(
     //   style: ElevatedButton.styleFrom(
