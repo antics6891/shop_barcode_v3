@@ -14,9 +14,10 @@ class ClockInBtn extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return ActionSlider.standard(
+      height: 80,
       borderWidth: 7,
       backgroundColor: Colors.white,
-      toggleColor: Colors.amber,
+      toggleColor: Colors.green.shade600,
       sliderBehavior: SliderBehavior.stretch,
       child: Text(
         'Slide To Clock In',

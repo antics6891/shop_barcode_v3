@@ -170,7 +170,7 @@ class _IdInputState extends ConsumerState<EmpTimecard> {
               children: [
                 Text(
                   'Daily Timecard',
-                  style: TextStyle(fontSize: 17, fontWeight: FontWeight(300)),
+                  style: TextStyle(fontSize: 19, fontWeight: FontWeight(500)),
                 ),
               ],
             ),

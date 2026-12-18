@@ -15,6 +15,8 @@ class ClockOutBtn extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return ActionSlider.standard(
+      height: 80,
+      borderWidth: 7,
       direction: TextDirection.rtl,
       sliderBehavior: SliderBehavior.stretch,
 

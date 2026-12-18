@@ -92,11 +92,20 @@ class _IdInputState extends ConsumerState<IdInput> {
       child: ConstrainedBox(
         constraints: BoxConstraints(maxWidth: 400),
         child: Column(
-          spacing: 24,
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            // Text('ENTER EMPLOYEE ID NUMBER', style: TextStyle(fontSize: 21)),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              spacing: 8,
+              children: [
+                Icon(Icons.badge_outlined),
+                Text(
+                  'Enter Employee ID Number',
+                  style: TextStyle(fontSize: 20),
+                ),
+              ],
+            ),
             TextField(
               focusNode: focusNode,
               textAlign: TextAlign.center,

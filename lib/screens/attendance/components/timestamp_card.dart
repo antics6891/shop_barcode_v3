@@ -15,11 +15,11 @@ class TimestampCard extends StatelessWidget {
     Icon displayIcon;
     switch (label) {
       case 'Clock In':
-        displayIcon = FaIcon(FontAwesomeIcons.play);
+        displayIcon = Icon(Icons.play_circle_outline);
       case 'Lunch Start':
-        displayIcon = FaIcon(FontAwesomeIcons.circlePause);
+        displayIcon = Icon(Icons.coffee_outlined);
       case 'Lunch End':
-        displayIcon = FaIcon(FontAwesomeIcons.circlePlay);
+        displayIcon = Icon(Icons.play_circle_outline);
       case 'Clock Out':
         displayIcon = FaIcon(FontAwesomeIcons.stop);
       default:
@@ -30,26 +30,34 @@ class TimestampCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
-      elevation: 3,
-      color: Colors.white,
-      child: Padding(
-        padding: EdgeInsets.all(16),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            setIcon(),
-            Text(
-              label,
-              style: TextStyle(fontSize: 19, fontWeight: FontWeight.w500),
-            ),
+    // return Card(
+    //   elevation: 3,
+    //   color: Colors.white,
+    //   child: Padding(
+    //     padding: EdgeInsets.all(16),
+    //     child: Row(
+    //       mainAxisAlignment: MainAxisAlignment.spaceBetween,
+    //       children: [
+    //         setIcon(),
+    //         Text(
+    //           label,
+    //           style: TextStyle(fontSize: 19, fontWeight: FontWeight.w500),
+    //         ),
 
-            Text(
-              DateFormat('h:mm a').format(timestamp),
-              style: TextStyle(fontSize: 19, fontWeight: FontWeight.w500),
-            ),
-          ],
-        ),
+    //         Text(
+    //           DateFormat('h:mm a').format(timestamp),
+    //           style: TextStyle(fontSize: 19, fontWeight: FontWeight.w500),
+    //         ),
+    //       ],
+    //     ),
+    //   ),
+    // );
+    return ListTile(
+      leading: setIcon(),
+      title: Text(label, style: TextStyle(fontSize: 19)),
+      trailing: Text(
+        DateFormat('h:mm a').format(timestamp),
+        style: TextStyle(fontSize: 19),
       ),
     );
   }

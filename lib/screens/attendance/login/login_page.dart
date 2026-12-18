@@ -12,21 +12,30 @@ class LoginPage extends ConsumerStatefulWidget {
 class _LoginPageState extends ConsumerState<LoginPage> {
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
+  bool isLoading = false;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: Center(
         child: ConstrainedBox(
-          constraints: BoxConstraints(maxWidth: 400),
+          constraints: BoxConstraints(minWidth: 300, maxWidth: 400),
           child: Column(
-            spacing: 7,
+            spacing: 16,
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
+              Image(
+                image: AssetImage('assets/logo_clear.png'),
+                height: 180,
+                width: 180,
+              ),
               Align(
                 alignment: AlignmentGeometry.centerLeft,
-                child: Text('LOGIN', style: TextStyle(fontSize: 40)),
+                child: Text(
+                  'Enter Credentials To Begin',
+                  style: TextStyle(fontSize: 16, color: Colors.grey.shade600),
+                ),
               ),
               TextField(
                 style: TextStyle(fontSize: 23),
@@ -49,18 +58,26 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                 ),
                 obscureText: true,
               ),
-              SizedBox(height: 21),
+
               SizedBox(
                 width: double.infinity,
                 height: 60,
                 child: ElevatedButton(
+                  style: ElevatedButton.styleFrom(elevation: 3),
                   onPressed: () async {
+                    setState(() {
+                      isLoading = true;
+                    });
                     try {
                       await AuthService().signInEmail(
                         _emailController.text,
                         _passwordController.text,
                       );
+                      isLoading = false;
                     } catch (e) {
+                      setState(() {
+                        isLoading = false;
+                      });
                       _emailController.clear();
                       _passwordController.clear();
                       if (context.mounted) {
@@ -73,7 +90,9 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                       }
                     }
                   },
-                  child: Text('SUBMIT'),
+                  child: isLoading
+                      ? CircularProgressIndicator()
+                      : Text('SUBMIT', style: TextStyle(fontSize: 21)),
                 ),
               ),
             ],
