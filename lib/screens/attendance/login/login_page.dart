@@ -17,6 +17,14 @@ class _LoginPageState extends ConsumerState<LoginPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Colors.white,
+      bottomNavigationBar: BottomAppBar(
+        color: Colors.transparent,
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.end,
+          children: [Text('Ver 1.00')],
+        ),
+      ),
       body: Center(
         child: ConstrainedBox(
           constraints: BoxConstraints(minWidth: 300, maxWidth: 400),

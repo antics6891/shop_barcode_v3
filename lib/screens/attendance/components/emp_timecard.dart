@@ -65,7 +65,9 @@ class _IdInputState extends ConsumerState<EmpTimecard> {
       }
 
       if (userTimecard!.lunch_start == null) {
-        buttons.add(LunchStartBtn(dbUuid: userTimecard!.uuid));
+        if (userTimecard!.clock_out == null) {
+          buttons.add(LunchStartBtn(dbUuid: userTimecard!.uuid));
+        }
       } else {
         buttons.add(
           TimestampCard(
@@ -77,7 +79,9 @@ class _IdInputState extends ConsumerState<EmpTimecard> {
 
       if (userTimecard!.lunch_start != null &&
           userTimecard!.lunch_end == null) {
-        buttons.add(LunchEndBtn(dbUuid: userTimecard!.uuid));
+        if (userTimecard!.clock_out == null) {
+          buttons.add(LunchEndBtn(dbUuid: userTimecard!.uuid));
+        }
       } else if (userTimecard!.lunch_end != null) {
         buttons.add(
           TimestampCard(

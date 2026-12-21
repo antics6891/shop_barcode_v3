@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:shop_barcode_scan_v3/api/employee_service.dart';
+import 'package:shop_barcode_scan_v3/api/notification_service.dart';
 import 'package:shop_barcode_scan_v3/providers/employee_provider.dart';
 import 'package:toastification/toastification.dart';
 import 'package:virtual_keypad/virtual_keypad.dart';
@@ -41,6 +42,26 @@ class _IdInputState extends ConsumerState<IdInput> {
   final idController = VirtualKeypadController();
   bool isLoading = false;
   late FocusNode focusNode;
+  Map<String, dynamic>? notification;
+
+  Future<void> fetchTodayNotification() async {
+    try {
+      final response = await NotificationService().getTodayNotification();
+      if (!mounted) return;
+      setState(() => notification = response);
+    } on Exception catch (error) {
+      debugPrint('Unable to load today\'s notification: $error');
+      if (!mounted) return;
+      toastification.show(
+        title: const Text('Unable to load notification'),
+        autoCloseDuration: const Duration(seconds: 2),
+        type: ToastificationType.error,
+        style: ToastificationStyle.fillColored,
+        alignment: Alignment.bottomCenter,
+        icon: const FaIcon(FontAwesomeIcons.exclamation),
+      );
+    }
+  }
 
   void handleIdCheck() async {
     setState(() {
@@ -81,6 +102,7 @@ class _IdInputState extends ConsumerState<IdInput> {
   void initState() {
     super.initState();
     focusNode = FocusNode();
+    fetchTodayNotification();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       focusNode.requestFocus();
     });
@@ -95,6 +117,36 @@ class _IdInputState extends ConsumerState<IdInput> {
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
+            if (notification != null)
+              Card(
+                color: Colors.pink.shade100,
+                elevation: 3,
+                // margin: const EdgeInsets.only(bottom: 24),
+                child: Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Text(
+                        notification!['title']?.toString() ?? 'Notification',
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      if (notification!['description'] != null) ...[
+                        const SizedBox(height: 8),
+                        Text(
+                          notification!['description'].toString(),
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(fontSize: 16),
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
+              ),
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               spacing: 8,
@@ -113,9 +165,9 @@ class _IdInputState extends ConsumerState<IdInput> {
 
               decoration: InputDecoration(
                 label: Text('ID Number'),
-                // border: OutlineInputBorder(
-                //   borderRadius: BorderRadius.circular(9),
-                // ),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(9),
+                ),
               ),
               style: TextStyle(fontSize: 40, letterSpacing: 0.2),
               controller: idController,
@@ -123,14 +175,14 @@ class _IdInputState extends ConsumerState<IdInput> {
             VirtualKeypad(
               theme: VirtualKeypadTheme(
                 backgroundColor: Colors.white,
-                keyColor: Colors.white70,
-                keyTextSize: 30,
+                // keyColor: Colors.white,
+                keyTextSize: 27,
                 keyTextColor: Colors.black87,
-                // keyShadow: true,
                 verticalGap: 10,
                 horizontalGap: 10,
-                actionKeyColor: Colors.blue.shade600,
+                actionKeyColor: Colors.blue.shade500,
                 keyBorderRadius: 8,
+                splashColor: Colors.white30,
               ),
 
               customLayout: pinLayout,

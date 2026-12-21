@@ -30,33 +30,33 @@ class _AttendanceState extends ConsumerState<Attendance> {
 
   final isError = false;
 
-  Future<void> _selectedDate() async {
-    final DateTime? pickedDate = await showDatePicker(
-      context: context,
-      firstDate: DateTime.now(),
-      lastDate: DateTime.now(),
-    );
+  // Future<void> _selectedDate() async {
+  //   final DateTime? pickedDate = await showDatePicker(
+  //     context: context,
+  //     firstDate: DateTime.now(),
+  //     lastDate: DateTime.now(),
+  //   );
 
-    setState(() {
-      selectedDate = pickedDate;
-    });
-  }
+  //   setState(() {
+  //     selectedDate = pickedDate;
+  //   });
+  // }
 
-  Future<void> _returnDate() async {
-    final DateTime? pickedDate = await showDatePicker(
-      context: context,
-      firstDate: DateTime.now(),
-      lastDate: DateTime.now().add(const Duration(days: 7)),
-    );
+  // Future<void> _returnDate() async {
+  //   final DateTime? pickedDate = await showDatePicker(
+  //     context: context,
+  //     firstDate: DateTime.now(),
+  //     lastDate: DateTime.now().add(const Duration(days: 7)),
+  //   );
 
-    setState(() {
-      returnDate = pickedDate;
-    });
-  }
+  //   setState(() {
+  //     returnDate = pickedDate;
+  //   });
+  // }
 
   @override
   Widget build(BuildContext context) {
-    final emp = ref.watch(employeeProvider);
+    // final emp = ref.watch(employeeProvider);
     ref.listen(isErrorProvider, (previous, next) {
       if (next != null) {
         toastification.show(
@@ -73,7 +73,6 @@ class _AttendanceState extends ConsumerState<Attendance> {
     });
 
     return Scaffold(
-      
       appBar: AppBar(
         backgroundColor: Colors.white,
         surfaceTintColor: Colors.white,

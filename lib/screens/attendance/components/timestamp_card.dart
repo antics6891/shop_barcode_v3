@@ -22,7 +22,7 @@ class TimestampCard extends StatelessWidget {
       case 'Lunch End':
         displayIcon = Icon(Icons.play_circle_outline);
       case 'Clock Out':
-        displayIcon = FaIcon(FontAwesomeIcons.stop);
+        displayIcon = Icon(Icons.stop_circle_outlined);
       default:
         displayIcon = FaIcon(FontAwesomeIcons.question);
     }
