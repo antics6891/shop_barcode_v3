@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:intl/intl.dart';
+import 'package:timezone/timezone.dart' as tz;
 
 class TimestampCard extends StatelessWidget {
   final String label;
@@ -30,33 +31,17 @@ class TimestampCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // return Card(
-    //   elevation: 3,
-    //   color: Colors.white,
-    //   child: Padding(
-    //     padding: EdgeInsets.all(16),
-    //     child: Row(
-    //       mainAxisAlignment: MainAxisAlignment.spaceBetween,
-    //       children: [
-    //         setIcon(),
-    //         Text(
-    //           label,
-    //           style: TextStyle(fontSize: 19, fontWeight: FontWeight.w500),
-    //         ),
-
-    //         Text(
-    //           DateFormat('h:mm a').format(timestamp),
-    //           style: TextStyle(fontSize: 19, fontWeight: FontWeight.w500),
-    //         ),
-    //       ],
-    //     ),
-    //   ),
-    // );
+    final utcInstant = DateTime.parse(timestamp.toString()).toUtc();
+    final losAnglesesTime = tz.TZDateTime.from(
+      utcInstant,
+      tz.getLocation('America/Los_Angeles'),
+    );
     return ListTile(
       leading: setIcon(),
       title: Text(label, style: TextStyle(fontSize: 19)),
       trailing: Text(
-        DateFormat('h:mm a').format(timestamp),
+        // DateFormat('h:mm a').format(timestamp),
+        DateFormat('h:mm a').format(losAnglesesTime),
         style: TextStyle(fontSize: 19),
       ),
     );

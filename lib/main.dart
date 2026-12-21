@@ -7,8 +7,10 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:toastification/toastification.dart';
 import 'package:virtual_keypad/virtual_keypad.dart';
 import 'package:intl/date_symbol_data_local.dart';
+import 'package:timezone/data/latest.dart' as tzdata;
 
 void main() async {
+  tzdata.initializeTimeZones();
   Intl.defaultLocale = 'en_US';
   WidgetsFlutterBinding.ensureInitialized();
   await Supabase.initialize(

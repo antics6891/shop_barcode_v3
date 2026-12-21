@@ -19,15 +19,12 @@ class ClockOutBtn extends ConsumerWidget {
       borderWidth: 7,
       direction: TextDirection.rtl,
       sliderBehavior: SliderBehavior.stretch,
+      backgroundColor: Colors.white,
+      toggleColor: Colors.green.shade600,
 
-      child: const Text('Clock Out'),
+      child: const Text('Clock Out', style: TextStyle(fontSize: 17)),
       action: (controller) async {
         controller.loading();
-        // final res = await Supabase.instance.client
-        //     .from('attendance')
-        //     .update({'clock_out': DateTime.now().toIso8601String()})
-        //     .eq('uuid', dbUuid)
-        //     .select();
         final res = TimecardService().endDay(dbUuid);
         res.then((value) {
           if (value.isNotEmpty) {

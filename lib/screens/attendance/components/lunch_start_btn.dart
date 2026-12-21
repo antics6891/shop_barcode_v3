@@ -16,7 +16,7 @@ class LunchStartBtn extends ConsumerWidget {
     return ActionSlider.standard(
       height: 80,
       borderWidth: 7,
-      icon: FaIcon(FontAwesomeIcons.pizzaSlice, color: Colors.white),
+      icon: Icon(Icons.coffee_outlined, color: Colors.white),
       backgroundColor: Colors.white,
       toggleColor: Colors.teal,
       sliderBehavior: SliderBehavior.stretch,

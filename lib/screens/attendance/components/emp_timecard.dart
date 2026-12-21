@@ -107,7 +107,7 @@ class _IdInputState extends ConsumerState<EmpTimecard> {
         // mainAxisAlignment: MainAxisAlignment.center,
         // crossAxisAlignment: CrossAxisAlignment.center,
         children: AnimateList(
-          interval: Duration(milliseconds: 300),
+          interval: Duration(milliseconds: 200),
 
           effects: [FlipEffect()],
           children: buttons
