@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:shop_barcode_scan_v3/api/timecard_service.dart';
 import 'package:shop_barcode_scan_v3/providers/employee_provider.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:toastification/toastification.dart';
 import 'package:action_slider/action_slider.dart';
 
@@ -21,7 +20,7 @@ class LunchStartBtn extends ConsumerWidget {
       toggleColor: Colors.teal,
       sliderBehavior: SliderBehavior.stretch,
       child: const Text(
-        'Start Lunch',
+        'Begin Lunch',
         style: TextStyle(fontSize: 17, fontWeight: FontWeight.w400),
       ),
       action: (controller) async {

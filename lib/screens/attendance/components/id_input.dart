@@ -4,6 +4,7 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:shop_barcode_scan_v3/api/employee_service.dart';
 import 'package:shop_barcode_scan_v3/api/notification_service.dart';
 import 'package:shop_barcode_scan_v3/providers/employee_provider.dart';
+import 'package:shop_barcode_scan_v3/screens/attendance/components/notification_card.dart';
 import 'package:toastification/toastification.dart';
 import 'package:virtual_keypad/virtual_keypad.dart';
 
@@ -67,13 +68,63 @@ class _IdInputState extends ConsumerState<IdInput> {
     setState(() {
       isLoading = true;
     });
-    final res = await EmployeeService().checkEmployee(idController.text);
+    final employees = await EmployeeService().checkEmployees(idController.text);
+    if (!mounted) return;
 
-    if (res != null) {
+    if (employees.length == 1) {
       setState(() {
         isLoading = false;
       });
-      ref.read(employeeProvider.notifier).setEmployee(res);
+      ref.read(employeeProvider.notifier).setEmployee(employees.first);
+    } else if (employees.length > 1) {
+      setState(() {
+        isLoading = false;
+      });
+      if (!mounted) return;
+
+      final selectedEmployee = await showDialog<Map<String, dynamic>>(
+        context: context,
+        builder: (dialogContext) {
+          return AlertDialog(
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadiusGeometry.circular(11),
+            ),
+            title: const Text('Select Employee'),
+            content: Column(
+              spacing: 13,
+              children: [
+                const Text(
+                  'Multiple employees share this ID number. Choose your name.',
+                ),
+                ...employees.map((e) {
+                  return ElevatedButton(
+                    onPressed: () {
+                      Navigator.of(dialogContext).pop(e);
+                    },
+                    child: Text('${e['firstName']} ${e['lastName']}'),
+                  );
+                }),
+              ],
+            ),
+            // actions: employees
+            //     .map(
+            //       (employee) => TextButton(
+            //         onPressed: () {
+            //           Navigator.of(dialogContext).pop(employee);
+            //         },
+            //         child: Text(
+            //           '${employee['firstName']} ${employee['lastName']}',
+            //         ),
+            //       ),
+            //     )
+            //     .toList(),
+            // actionsOverflowButtonSpacing: 8,
+          );
+        },
+      );
+
+      if (!mounted || selectedEmployee == null) return;
+      ref.read(employeeProvider.notifier).setEmployee(selectedEmployee);
     } else {
       setState(() {
         isLoading = false;
@@ -114,39 +165,13 @@ class _IdInputState extends ConsumerState<IdInput> {
       child: ConstrainedBox(
         constraints: BoxConstraints(maxWidth: 400),
         child: Column(
-          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+          spacing: 28,
+          mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             if (notification != null)
-              Card(
-                color: Colors.pink.shade100,
-                elevation: 3,
-                // margin: const EdgeInsets.only(bottom: 24),
-                child: Padding(
-                  padding: const EdgeInsets.all(16),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      Text(
-                        notification!['title']?.toString() ?? 'Notification',
-                        textAlign: TextAlign.center,
-                        style: const TextStyle(
-                          fontSize: 18,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                      if (notification!['description'] != null) ...[
-                        const SizedBox(height: 8),
-                        Text(
-                          notification!['description'].toString(),
-                          textAlign: TextAlign.center,
-                          style: const TextStyle(fontSize: 16),
-                        ),
-                      ],
-                    ],
-                  ),
-                ),
-              ),
+              NotificationCard(notification: notification!),
+
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               spacing: 8,

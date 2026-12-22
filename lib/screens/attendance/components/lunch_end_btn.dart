@@ -14,10 +14,13 @@ class LunchEndBtn extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return ActionSlider.standard(
+      toggleColor: Colors.pink.shade400,
+      icon: Icon(Icons.restart_alt_outlined, color: Colors.white),
+      backgroundColor: Colors.white,
       height: 80,
       borderWidth: 7,
       sliderBehavior: SliderBehavior.stretch,
-      child: const Text('End Lunch'),
+      child: const Text('End Lunch', style: TextStyle(fontSize: 19)),
       action: (controller) async {
         controller.loading();
 

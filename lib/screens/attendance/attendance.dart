@@ -85,9 +85,9 @@ class _AttendanceState extends ConsumerState<Attendance> {
           builder: (context, snapshot) {
             return Row(
               children: [
-                Text(getTime()['date'], style: TextStyle(fontSize: 21)),
+                Text(getTime()['date'], style: TextStyle(fontSize: 17)),
                 SizedBox(width: 8),
-                Text(getTime()['time'], style: TextStyle(fontSize: 21)),
+                Text(getTime()['time'], style: TextStyle(fontSize: 17)),
               ],
             );
           },

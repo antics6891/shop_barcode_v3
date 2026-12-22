@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
 import 'package:shop_barcode_scan_v3/api/timecard_service.dart';
 import 'package:shop_barcode_scan_v3/models/timecard.dart';
 import 'package:shop_barcode_scan_v3/providers/employee_provider.dart';
@@ -51,6 +52,7 @@ class _IdInputState extends ConsumerState<EmpTimecard> {
 
   Widget buildActionBtns() {
     List<Widget> buttons = [];
+    Widget? clockOutBtn;
 
     if (userTimecard == null) {
       buttons.add(ClockInBtn());
@@ -92,7 +94,7 @@ class _IdInputState extends ConsumerState<EmpTimecard> {
       }
 
       if (userTimecard!.clock_in != null && userTimecard!.clock_out == null) {
-        buttons.add(Expanded(child: ClockOutBtn(dbUuid: userTimecard!.uuid)));
+        clockOutBtn = ClockOutBtn(dbUuid: userTimecard!.uuid);
       } else {
         buttons.add(
           TimestampCard(
@@ -105,19 +107,26 @@ class _IdInputState extends ConsumerState<EmpTimecard> {
 
     return Expanded(
       child: Column(
-        mainAxisAlignment: MainAxisAlignment.start,
-        crossAxisAlignment: CrossAxisAlignment.center,
-        spacing: 24,
-        // mainAxisAlignment: MainAxisAlignment.center,
-        // crossAxisAlignment: CrossAxisAlignment.center,
-        children: AnimateList(
-          interval: Duration(milliseconds: 200),
-
-          effects: [FlipEffect()],
-          children: buttons
-              .map((e) => Padding(padding: EdgeInsetsGeometry.all(0), child: e))
-              .toList(),
-        ),
+        children: [
+          Expanded(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              spacing: 21,
+              children: AnimateList(
+                interval: Duration(milliseconds: 200),
+                effects: [FlipEffect()],
+                children: buttons
+                    .map(
+                      (e) =>
+                          Padding(padding: EdgeInsetsGeometry.all(0), child: e),
+                    )
+                    .toList(),
+              ),
+            ),
+          ),
+          ?clockOutBtn,
+        ],
       ),
     );
   }
@@ -127,45 +136,65 @@ class _IdInputState extends ConsumerState<EmpTimecard> {
     final empRef = ref.watch(employeeProvider);
     return Center(
       child: ConstrainedBox(
-        constraints: BoxConstraints(maxWidth: 400),
+        constraints: BoxConstraints(maxWidth: 600),
         child: Column(
           // mainAxisAlignment: MainAxisAlignment.spaceAround,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             Column(
               children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      '${empRef!.firstName} ${empRef.lastName}',
-                      style: TextStyle(
-                        fontSize: 21,
-                        fontWeight: FontWeight.w300,
+                SizedBox(
+                  width: double.infinity,
+                  child: Card(
+                    borderOnForeground: true,
+                    elevation: 3,
+                    color: Colors.grey.shade50,
+                    child: Padding(
+                      padding: const EdgeInsets.all(12.0),
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Text(
+                                '${empRef!.firstName} ${empRef.lastName}',
+                                style: TextStyle(
+                                  fontSize: 21,
+                                  fontWeight: FontWeight.w300,
+                                ),
+                              ),
+                              SizedBox(height: 11),
+                              Text(
+                                'ID: ${empRef.empId}',
+                                style: TextStyle(
+                                  fontSize: 19,
+                                  fontWeight: FontWeight.w300,
+                                ),
+                              ),
+                            ],
+                          ),
+
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.start,
+                            children: [
+                              Text(
+                                'UUID: ${empRef.uuid}',
+                                style: TextStyle(
+                                  fontSize: 15,
+                                  color: Colors.grey.shade500,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
                       ),
                     ),
-                    Text(
-                      'ID: ${empRef.empId}',
-                      style: TextStyle(
-                        fontSize: 19,
-                        fontWeight: FontWeight.w300,
-                      ),
-                    ),
-                  ],
+                  ),
                 ),
-                SizedBox(height: 8),
-                Row(
-                  children: [
-                    Text(
-                      'UUID: ${empRef.uuid}',
-                      style: TextStyle(
-                        fontSize: 15,
-                        color: Colors.grey.shade500,
-                      ),
-                    ),
-                  ],
-                ),
-                Divider(),
+                // SizedBox(height: 8),
+
+                // Divider(),
               ],
             ),
             SizedBox(height: 17),
@@ -174,10 +203,15 @@ class _IdInputState extends ConsumerState<EmpTimecard> {
               children: [
                 Text(
                   'Daily Timecard',
-                  style: TextStyle(fontSize: 19, fontWeight: FontWeight(500)),
+                  style: TextStyle(fontSize: 17, fontWeight: FontWeight(500)),
+                ),
+                Text(
+                  DateFormat('MM/dd/yyyy').format(DateTime.now().toLocal()),
+                  style: TextStyle(fontSize: 17),
                 ),
               ],
             ),
+            Divider(),
             SizedBox(height: 17),
 
             isLoading ? CircularProgressIndicator() : buildActionBtns(),
