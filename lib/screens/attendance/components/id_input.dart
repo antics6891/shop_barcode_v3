@@ -83,6 +83,7 @@ class _IdInputState extends ConsumerState<IdInput> {
       if (!mounted) return;
 
       final selectedEmployee = await showDialog<Map<String, dynamic>>(
+        useSafeArea: true,
         context: context,
         builder: (dialogContext) {
           return AlertDialog(
@@ -93,37 +94,38 @@ class _IdInputState extends ConsumerState<IdInput> {
             content: Column(
               spacing: 13,
               children: [
-                const Text(
-                  'Multiple employees share this ID number. Choose your name.',
-                ),
+                const Text('Multiple employees share this ID number.'),
+                Text('Please select your name.'),
                 ...employees.map((e) {
-                  return ElevatedButton(
-                    onPressed: () {
-                      Navigator.of(dialogContext).pop(e);
-                    },
-                    child: Text('${e['firstName']} ${e['lastName']}'),
+                  return SizedBox(
+                    width: double.infinity,
+                    child: ElevatedButton(
+                      style: ElevatedButton.styleFrom(
+                        padding: EdgeInsets.all(20),
+                        backgroundColor: Colors.white,
+                        foregroundColor: Colors.black,
+                      ),
+                      onPressed: () {
+                        Navigator.of(dialogContext).pop(e);
+                      },
+                      child: Text('${e['firstName']} ${e['lastName']}'),
+                    ),
                   );
                 }),
               ],
             ),
-            // actions: employees
-            //     .map(
-            //       (employee) => TextButton(
-            //         onPressed: () {
-            //           Navigator.of(dialogContext).pop(employee);
-            //         },
-            //         child: Text(
-            //           '${employee['firstName']} ${employee['lastName']}',
-            //         ),
-            //       ),
-            //     )
-            //     .toList(),
-            // actionsOverflowButtonSpacing: 8,
           );
         },
       );
 
-      if (!mounted || selectedEmployee == null) return;
+      if (!mounted) return;
+      if (selectedEmployee == null) {
+        idController.clear();
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          focusNode.requestFocus();
+        });
+        return;
+      }
       ref.read(employeeProvider.notifier).setEmployee(selectedEmployee);
     } else {
       setState(() {
@@ -139,7 +141,6 @@ class _IdInputState extends ConsumerState<IdInput> {
           icon: FaIcon(FontAwesomeIcons.exclamation),
           callbacks: ToastificationCallbacks(
             onAutoCompleteCompleted: (value) {
-              // ref.watch(employeeProvider.notifier).clearEmployee();
               idController.clear();
               focusNode.requestFocus();
             },
